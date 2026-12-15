@@ -1,0 +1,10 @@
+# Keep source files portable and preserve the exact bytes of recorded evidence.
+* text=auto eol=lf
+artifacts/** -text
+*.png -text
+*.pdf -text
+*.npz -text
+*.joblib -text
+*.pt -text
+*.gz -text
+*.zip -text

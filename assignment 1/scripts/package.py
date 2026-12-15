@@ -1,5 +1,6 @@
 """Build the Colab training notebook and a project ZIP using the standard library."""
 
+import argparse
 import ast
 import json
 from pathlib import Path
@@ -10,6 +11,9 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 NOTEBOOK_PATH = ROOT / "notebooks" / "Assignment1_Colab.ipynb"
 ARCHIVE_PATH = ROOT / "dist" / "assignment1_project.zip"
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--notebook-only", action="store_true", help="Refresh the training notebook without creating a ZIP.")
+args = parser.parse_args()
 cells = []
 
 
@@ -34,13 +38,12 @@ We compare Logistic Regression, histogram gradient boosting and a residual MLP.
 We use one connection-aware chronological split and one shared preprocessing pipeline.
 The original attack subtype remains available for the audit and error analysis.
 
-Run the cells in order. Upload `assignment1_project.zip` when the first cell asks for it.
+Run the cells in order. Upload `assignment1_project.zip` or `assignment1_submission.zip` when the first cell asks for it.
 You can also upload the ZIP through Colab's Files panel before running the cells.
 Select a free GPU runtime for the MLP when available. CPU execution also works.
 All tables and conclusions below are created from the current run.
-The project includes `docs/DEFENCE.md` for explanations and practice answers, and
-`reports/RESULTS.md` for discussion of the completed experiment. All assignment materials
-are written in English.
+The report in `reports/Assignment1_Report.md` discusses the completed experiment.
+Setup and run commands are in `README.md`. All assignment materials are written in English.
 """)
 code("""
 from pathlib import Path
@@ -48,12 +51,13 @@ import os
 import zipfile
 from google.colab import files
 
-archive_path = Path('/content/assignment1_project.zip')
+archive_path = next((Path('/content') / name for name in ('assignment1_project.zip', 'assignment1_submission.zip')
+                     if (Path('/content') / name).exists()), Path('/content/assignment1_project.zip'))
 if not archive_path.exists():
     uploaded = files.upload()
     project_archives = [name for name in uploaded if name.endswith('.zip')]
     if len(project_archives) != 1:
-        raise ValueError('Upload exactly assignment1_project.zip.')
+        raise ValueError('Upload exactly one project ZIP.')
     archive_path.write_bytes(uploaded[project_archives[0]])
     del uploaded
 with zipfile.ZipFile(archive_path) as archive:
@@ -90,7 +94,7 @@ run_command([sys.executable, '-m', 'pip', 'install', '-q', '-r', 'requirements.t
 os.environ['CUBLAS_WORKSPACE_CONFIG'] = ':4096:8'
 os.environ['OMP_NUM_THREADS'] = '2'
 os.environ['MKL_NUM_THREADS'] = '2'
-run_command([sys.executable, '-u', '-m', 'tests.checks'])
+run_command([sys.executable, '-u', 'scripts/check_pipeline.py'])
 """)
 code("""
 import json
@@ -250,16 +254,26 @@ and record your verified contributions before submission. Sources and the full
 disclosure are included in the project files.
 """)
 markdown("""
-## Export a complete review bundle
+## Export the new experiment
 
-The final commands reconstruct small review inputs using the fitted preprocessor,
-verify every saved model on CPU, and package the run with its weights and results.
-The exported ZIP can be reviewed without downloading the dataset or retraining.
+The final cell exports the new run, its fitted models and review inputs.
+Review the new results and update the report and submission notebook before using
+`scripts/prepare_submission.py` to produce a new formal hand-in. The original
+submitted experiment remains available under `artifacts/`.
 """)
 code("""
 run_command([sys.executable, '-u', 'run.py', 'review-data', '--run', str(run)])
-run_command([sys.executable, '-u', 'scripts/prepare_submission.py', '--run', str(run)])
-result_archive = Path('dist/assignment1_submission.zip')
+result_archive = Path('/content') / f'assignment1_results_{run.name}.zip'
+with zipfile.ZipFile(result_archive, 'w', zipfile.ZIP_DEFLATED) as archive:
+    for path in sorted(run.rglob('*')):
+        if not path.is_file() or 'tuning' in path.parts:
+            continue
+        if path.name == 'train.npz' or path.name.endswith('_flows.pkl'):
+            continue
+        archive.write(path, Path('assignment1/results') / run.name / path.relative_to(run))
+    archive.write('results/current.json', 'assignment1/results/current.json')
+    for path in Path('examples').glob('*.csv'):
+        archive.write(path, Path('assignment1') / path)
 print('Saved', result_archive, 'bytes', result_archive.stat().st_size)
 files.download(str(result_archive))
 """)
@@ -269,9 +283,12 @@ for index, cell in enumerate(cells):
 notebook = {"cells": cells, "metadata": {"accelerator": "GPU",
     "colab": {"name": "Assignment1_Colab.ipynb", "provenance": []},
     "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
-    "language_info": {"name": "python", "version": "3.11"}}, "nbformat": 4, "nbformat_minor": 5}
+    "language_info": {"name": "python", "version": "3.13"}}, "nbformat": 4, "nbformat_minor": 5}
 NOTEBOOK_PATH.parent.mkdir(parents=True, exist_ok=True)
-NOTEBOOK_PATH.write_text(json.dumps(notebook, ensure_ascii=False, indent=1), encoding="utf-8")
+NOTEBOOK_PATH.write_text(json.dumps(notebook, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+if args.notebook_only:
+    print("Created", NOTEBOOK_PATH)
+    raise SystemExit(0)
 ARCHIVE_PATH.parent.mkdir(parents=True, exist_ok=True)
 with zipfile.ZipFile(ARCHIVE_PATH, "w", zipfile.ZIP_DEFLATED) as archive:
     for path in sorted(ROOT.rglob("*")):

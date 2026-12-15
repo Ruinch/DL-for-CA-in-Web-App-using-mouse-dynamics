@@ -4,5 +4,26 @@
   "required_files": 83,
   "problems": [],
   "reproduction_verified": true,
-  "checked_utc": "2026-12-12T09:45:08.835803+00:00"
+  "checked_utc": "2026-12-15T20:55:52.548419+00:00",
+  "delivery_hashes": {
+    ".gitattributes": "027ea14d04cf9f54332f9a7deeb50b42390f30f43e2a581bb245b14e41ce2f3a",
+    "README.md": "5ffa46dbb26fc68a0189f1390535c3006eb9c125666ac06c7e4dec04f8fc85fa",
+    "requirements.txt": "d783e1817fafa7fdf53f627e7f366299ba8d7f5eefad203ccdfae41f4c032318",
+    "run.py": "778139c18faf7c819d9fb9dd53e99cc84420959a073509bc35567c737459c109",
+    "config/config.json": "20e9186d833c9003be6117294d70fc243e78e3b3f3ca08d6fcf2e70623db6225",
+    "config/requirements-review.txt": "0b50e0d2b7e794c9dd0630bbbba903dd57a96d1d72d11886f764817713c40841",
+    "config/requirements-build.txt": "1a441a9b7cdae545000cb00d88b3c3b78bc6d52fe0f092fe392a50756d891ea0",
+    "notebooks/Assignment1_Submission.ipynb": "12344097e321fcd0b431f9200b458e8e3f180425806e0f4ad537d62a15eaee70",
+    "notebooks/Assignment1_Colab.ipynb": "8c74c63ea5c44b420a4cbdb67edc03e079905570c76f81daa390fdf18bf7040b",
+    "reports/Assignment1_Report.md": "a431dd81d658100e5cf7d49664723445ef8c67f8651136fb0a3d50b3a6111806",
+    "reports/Assignment1_Report.pdf": "93a9cf24c8c6a1ac4b0ffac92d41fa96197d178888f3300b0a742a20713226a9",
+    "reports/aitu_logo_mono.png": "3a4a9759bdef03e385f8a8243909604de92d7199737eed055682495892dc37fc",
+    "examples/flows.csv": "771005f3b8631e825d61df04080350851e2200804615e65fb6b646b9e5511b71",
+    "examples/flows_expected.csv": "736208c3e5b078c06c7a97abc2cd8c809cb67486c76da0f7b8d73a07599dccbf",
+    "scripts/build_report.py": "49a4fd04e30eb61d899463ffcf93d09111b89b29ec5168cb89ba5338dda60c80",
+    "scripts/check_submission.py": "05a584de44ccef61f5e430217d6ee6cc6b952d284125774cea8a4a08eb5e7a3f",
+    "scripts/package.py": "2bec5022e634613dba0c9ddb023c29dcf7d3ecf7a65c80b87095740279cf9fa0",
+    "scripts/prepare_submission.py": "b1b1bd1f03facb16c30267a7d6810f3e00670d804c22c5b7bfad7d1dd838d65f",
+    "scripts/check_pipeline.py": "36eb76da2befa8cec432f17cf63dced30e84d934cc8d332141818216f6a80bf5"
+  }
 }

@@ -1,4 +1,4 @@
-"""Run stages from assignment1. Use --help for the available commands."""
+"""Run experiment stages from the assignment folder. Use --help for the available commands."""
 
 import argparse
 from datetime import datetime, timezone

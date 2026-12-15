@@ -1,10 +1,4 @@
-# Deep Learning project and coursework
-
-**DLC Assignment 1 is ready for review in [assignment1/](assignment1/).** Start with its [README](assignment1/README.md), [saved-results notebook](assignment1/notebooks/Assignment1_Review.ipynb) and [reproduction guide](assignment1/docs/REPRODUCIBILITY.md). The assignment compares three network attack detectors on CIC-IDS2017 and includes trained weights and recorded results.
-
-The thesis proposal below is a separate project. Its prototype has not yet been implemented.
-
-## Thesis: continuous authentication using mouse dynamics
+# Continuous Authentication Using Mouse Dynamics
 
 **Topic:** Uncertainty-Aware Deep Learning for Continuous Authentication in Web Applications Using Mouse Dynamics.
 

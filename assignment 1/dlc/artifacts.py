@@ -40,7 +40,7 @@ def resolve_run(path=None):
         return (candidate if candidate.is_absolute() else ROOT / candidate).resolve()
     pointer = ROOT / "artifacts" / "current.json"
     if not pointer.exists():
-        raise FileNotFoundError("No submitted run. See docs/REPRODUCIBILITY.md.")
+        raise FileNotFoundError("No submitted run. See README.md.")
     run_id = read_json(pointer)["run_id"]
     candidate = (ROOT / "artifacts" / "runs" / run_id).resolve()
     if candidate.parent != (ROOT / "artifacts" / "runs").resolve():

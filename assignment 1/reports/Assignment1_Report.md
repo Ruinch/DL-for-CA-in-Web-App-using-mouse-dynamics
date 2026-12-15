@@ -11,7 +11,7 @@
 **Ersainov Ramazan**  
 **Group: CS2409**
 
-**15 December 2026**
+**16 December 2026**
 [[PAGEBREAK]]
 
 ## Assignment Report 1: Data preparation and MLP-based intrusion detection
@@ -66,7 +66,7 @@ The official capture schedule has BENIGN traffic on Monday and different attacks
 
 The eight constant features are `Bwd PSH Flags`, `Bwd URG Flags`, `Fwd Avg Bytes/Bulk`, `Fwd Avg Packets/Bulk`, `Fwd Avg Bulk Rate`, `Bwd Avg Bytes/Bulk`, `Bwd Avg Packets/Bulk` and `Bwd Avg Bulk Rate`. The four near-constant features are `Fwd URG Flags`, `RST Flag Count`, `CWE Flag Count` and `ECE Flag Count`.
 
-Some fields that should normally be nonnegative contain negative values. Examples include 115 negative `Flow Duration` values, 2,891 negative `Flow IAT Min` values, 85 negative `Flow Bytes/s` values and 35 negative `Fwd Header Length` values. Extreme negative header-length values are present. These records are retained in the documented preparation but require caution when interpreting those features. The initial-window fields also contain frequent -1 values (1,441,552 backward and 1,001,189 forward), treated as possible sentinel/unknown values rather than ordinary measurements.
+Some fields that should normally be nonnegative contain negative values. Examples include 115 negative `Flow Duration` values, 2,891 negative `Flow IAT Min` values, 85 negative `Flow Bytes/s` values and 35 negative `Fwd Header Length` values. After group sampling, records with a negative, non-finite or implausibly long duration are excluded, as are records with invalid timestamps or missing required identity metadata. Together these checks excluded 14 sampled records. Other finite negative flow statistics remain when duration and metadata pass those checks; extreme negative header-length values therefore require caution. The initial-window fields also contain frequent -1 values (1,441,552 backward and 1,001,189 forward), retained as possible sentinel/unknown values rather than ordinary measurements.
 
 ### 2.2 Class distribution
 
@@ -265,7 +265,3 @@ Generative AI assisted with implementation and explanatory drafts in the project
 4. L. Grinsztajn, E. Oyallon and G. Varoquaux. "Why do tree-based models still outperform deep learning on typical tabular data?" NeurIPS, 2022. [Paper](https://proceedings.neurips.cc/paper_files/paper/2022/file/0378c7692da36807bdec87ab043cdadc-Paper-Datasets_and_Benchmarks.pdf).
 5. scikit-learn documentation. [Data leakage and preprocessing](https://scikit-learn.org/stable/common_pitfalls.html), [average precision](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html) and [decision thresholds](https://scikit-learn.org/stable/modules/classification_threshold.html).
 6. PyTorch documentation. [BCEWithLogitsLoss](https://docs.pytorch.org/docs/stable/generated/torch.nn.BCEWithLogitsLoss.html), [reproducibility](https://docs.pytorch.org/docs/stable/notes/randomness.html) and [benchmarking](https://docs.pytorch.org/docs/stable/benchmark_utils.html).
-
-## Project files
-
-The saved experiment, full per-feature decision ledger, split audit, model weights, predictions, figures and verification records are in `artifacts/runs/20261211T191430595003Z/`. `Assignment1_Submission.ipynb` is the results notebook for review; `Assignment1_Colab.ipynb` runs a new experiment from the packaged project archive. Detailed commands and environment notes are in `docs/REPRODUCIBILITY.md`.
