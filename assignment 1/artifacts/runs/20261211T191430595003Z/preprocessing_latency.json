@@ -1,0 +1,5 @@
+{
+  "ms_per_1000": 2.3665624999011925,
+  "repeats": 30,
+  "scope": "imputation and scaling; excludes CSV parsing and feature-frame construction"
+}

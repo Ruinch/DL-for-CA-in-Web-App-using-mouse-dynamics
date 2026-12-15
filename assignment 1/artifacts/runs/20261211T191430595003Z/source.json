@@ -1,0 +1,9 @@
+{
+  "publisher": "Canadian Institute for Cybersecurity, UNB",
+  "official_page": "https://www.unb.ca/cic/datasets/ids-2017.html",
+  "mirror_url": "https://huggingface.co/datasets/Mireu-Lab/CIC-IDS/resolve/ab4a10050a2a5c3a9b36c126a409f1898a589059/ZIP/GeneratedLabelledFlows.zip?download=true",
+  "mirror_revision": "ab4a10050a2a5c3a9b36c126a409f1898a589059",
+  "archive_sha256": "7bdbef286f8893f31c6db12105fa097fa5c2dcc6733179037a08129d150ea27a",
+  "archive_bytes": 283876488,
+  "downloaded_utc": "2026-12-11T19:14:29Z"
+}

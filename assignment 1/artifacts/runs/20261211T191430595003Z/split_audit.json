@@ -1,0 +1,64 @@
+{
+  "boundaries": [
+    "2017-07-06T14:31:00",
+    "2017-07-07T14:33:00"
+  ],
+  "embargo_seconds": 120,
+  "target_fractions": [
+    0.7,
+    0.15,
+    0.15000000000000005
+  ],
+  "actual_fractions": {
+    "train": 0.6998808314203641,
+    "validation": 0.14631141885874133,
+    "test": 0.15380774972089464
+  },
+  "largest_fraction_deviation": 0.003807749720894593,
+  "purged_rows": 26966,
+  "group_key": "date + protocol + canonical endpoint pair, including both directions",
+  "overlap_checks": {
+    "train_vs_validation": {
+      "group_overlap": 0,
+      "record_overlap": 0,
+      "shared_capture_files": [
+        "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv"
+      ]
+    },
+    "train_vs_test": {
+      "group_overlap": 0,
+      "record_overlap": 0,
+      "shared_capture_files": []
+    },
+    "validation_vs_test": {
+      "group_overlap": 0,
+      "record_overlap": 0,
+      "shared_capture_files": [
+        "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv"
+      ]
+    }
+  },
+  "parts": {
+    "train": {
+      "rows": 278969,
+      "groups": 120296,
+      "start": "2017-07-03T08:56:37",
+      "end": "2017-07-06T14:30:15.779209",
+      "attack_prevalence": 0.14460388071792923
+    },
+    "validation": {
+      "rows": 58319,
+      "groups": 38351,
+      "start": "2017-07-06T14:33:00",
+      "end": "2017-07-07T14:32:15.041703",
+      "attack_prevalence": 0.006172945352286562
+    },
+    "test": {
+      "rows": 61307,
+      "groups": 38907,
+      "start": "2017-07-07T14:35:00",
+      "end": "2017-07-07T17:02:36.941092",
+      "attack_prevalence": 0.6995449133051691
+    }
+  }
+}

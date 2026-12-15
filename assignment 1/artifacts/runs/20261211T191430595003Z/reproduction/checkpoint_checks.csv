@@ -1,0 +1,10 @@
+model,seed,scores_match,maximum_score_difference,test_decision_mismatches,validation_threshold_matches
+logistic,42,True,0.0,0,True
+logistic,1024,True,0.0,0,True
+logistic,2026,True,0.0,0,True
+tree,42,True,0.0,0,True
+tree,1024,True,0.0,0,True
+tree,2026,True,0.0,0,True
+mlp,42,True,1.8775463104248047e-06,0,True
+mlp,1024,True,2.384185791015625e-06,0,True
+mlp,2026,True,1.7285346984863281e-06,0,True

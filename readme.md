@@ -1,35 +1,53 @@
-Непрерывная аутентификация в веб-приложении по движениям мыши
-Тема дипломного проекта: Uncertainty-Aware Deep Learning for Continuous Authentication in Web Applications Using Mouse Dynamics.
+# Deep Learning project and coursework
 
-Что произойдёт, если пользователь войдёт в веб-приложение, а затем за тот же компьютер сядет другой человек? Аккаунт, браузер и устройство останутся прежними. Мы исследуем, через сколько секунд система сможет заметить смену пользователя по движениям мыши и когда у неё будет достаточно оснований запросить повторный вход.
+**DLC Assignment 1 is ready for review in [assignment1/](assignment1/).** Start with its [README](assignment1/README.md), [saved-results notebook](assignment1/notebooks/Assignment1_Review.ipynb) and [reproduction guide](assignment1/docs/REPRODUCIBILITY.md). The assignment compares three network attack detectors on CIC-IDS2017 and includes trained weights and recorded results.
 
-Статус: выбраны тема, первый набор данных и сценарий эксперимента. Разработка прототипа и измерения запланированы.
-Как будет работать прототип
-1. Регистрация профиля. Владелец аккаунта выполняет в тестовом приложении обычные задания в нескольких сеансах. Браузер записывает время, координаты курсора и события кнопок мыши. Для исследования используются псевдонимы участников и записи, собранные с их согласия.
-2. Проверка во время работы. Модель сравнивает короткую последовательность движений с профилем владельца. Для каждого окна она оценивает, насколько поведение похоже на привычное и насколько устойчив этот вывод. Во время паузы проверка ждёт новых событий.
-3. Решение. При совпадении работа продолжается. Если оценка неоднозначна, система собирает следующее окно. Несколько последовательных уверенных несовпадений приводят к запросу повторного входа. Длину окна и пороги подберём на отдельной выборке до итогового теста.
-Что сравним
-Первым ориентиром станет логистическая регрессия по скорости курсора, паузам и интервалам между кликами. Затем обучим временную свёрточную сеть (1D CNN) на последовательностях смещений курсора и интервалов времени. Одни и те же веса проверим в двух режимах — обычный прогноз и несколько прогнозов с включённым dropout. Разброс прогнозов во втором режиме даст оценку неопределённости. Метод MC Dropout, Gal & Ghahramani
+The thesis proposal below is a separate project. Its prototype has not yet been implemented.
 
-Гипотеза: учёт неопределённости поможет реже прерывать работу владельца при смене устройства. Проверим, сколько подмен при этом удаётся обнаружить и как меняется задержка.
-Данные и эксперимент
-Для первой модели возьмём Balabit Mouse Dynamics Challenge. Это записи удалённых рабочих столов для десяти аккаунтов. В публичной части теста размечены целые сессии. Авторы имитировали работу постороннего, приписывая аккаунту запись другого человека. На этих данных можно оценить распознавание «владелец или другой пользователь». Момент передачи мыши внутри сессии мы отдельно разметим в браузерном эксперименте. Данные и описание разметки Balabit
-Сценарий в браузере	Что измерим
-Владелец продолжает работать той же мышью	Доля обычных сессий, в которых хотя бы раз ошибочно запрошен повторный вход
-Другой участник продолжает ту же задачу в открытой сессии	Время от отмеченного момента передачи мыши до запроса и доля подмен, пропущенных до конца наблюдения
-Владелец переходит с мыши на тачпад	Насколько чаще система прерывает работу того же человека при смене устройства
+## Thesis: continuous authentication using mouse dynamics
 
+**Topic:** Uncertainty-Aware Deep Learning for Continuous Authentication in Web Applications Using Mouse Dynamics.
 
-Целые сессии разделим на обучение, калибровку и тест до нарезки на окна. Участники выполнят одинаковые задания, чтобы модель не могла различать людей только по маршруту на странице. Для сравнения моделей зададим одинаковую целевую частоту ложных запросов на калибровке. На тесте покажем фактическую частоту, долю обнаруженных подмен и медианную задержку среди обнаруженных.
-Кто за что отвечает
-Направление	Первый результат
-Поведенческая биометрия и Deep Learning	Загрузчик сессий Balabit, признаки движений, базовая модель и 1D CNN
-Кибербезопасность и оценка неопределённости	Браузерный сбор событий, MC Dropout, правило повторной аутентификации и журнал решений
-Совместно	Протокол передачи мыши, контрольный сценарий с тачпадом и сравнение моделей
+What happens if a user signs into a web application and another person then takes over the same computer? The account, browser and device stay the same. We investigate how quickly mouse movements can reveal a change of user and when the system has enough evidence to request another login.
 
+Status: the topic, initial dataset and experiment scenario have been selected. Prototype development and measurements are planned.
 
-Первый этап
-- [ ] Загрузить Balabit, визуализировать одну сессию и сверить идентификаторы с публичной разметкой.
-- [ ] Обучить базовую модель и получить первую таблицу ошибок на отложенных сессиях.
-- [ ] Собрать тестовую страницу, записать обычную сессию и сессию с передачей мыши. Метку передачи сохранить отдельно от входных признаков модели.
-Первая демонстрация готова, когда можно воспроизвести записанную сессию и увидеть на одной шкале времени реальный момент смены пользователя, оценки модели и её решение о повторном входе.
+## Planned prototype
+
+1. **Profile enrollment.** The account owner completes ordinary tasks in several sessions in a test application. The browser records event times, cursor coordinates and mouse-button events. Participants use pseudonyms and consent to the recording.
+2. **Checks during use.** A model compares short movement sequences with the owner's profile. For each window, it estimates similarity and prediction stability. During inactivity, it waits for new events.
+3. **Decision.** Matching behavior allows work to continue. An ambiguous result causes the system to collect another window. Several consecutive confident mismatches trigger another login. Window lengths and thresholds are selected on a separate calibration partition before the final test.
+
+## Planned comparison
+
+The baseline is Logistic Regression using cursor speed, pauses and intervals between clicks. A temporal convolutional network (1D CNN) will use cursor displacement and time-interval sequences. The same network weights will be evaluated with ordinary prediction and repeated predictions with dropout enabled. Prediction variation in the second mode estimates uncertainty using MC Dropout (Gal and Ghahramani).
+
+Hypothesis: uncertainty awareness can reduce interruptions when the owner changes devices. We will also measure the proportion of detected takeovers and detection delay.
+
+## Data and experiment
+
+The initial dataset is the Balabit Mouse Dynamics Challenge: remote-desktop recordings for ten accounts, with whole-session labels in the public test portion. Impostor use was simulated by assigning another person's recording to an account. These data support owner-versus-other classification. A browser experiment will separately mark the moment of an actual mouse handover within a session.
+
+| Browser scenario | Measurement |
+| --- | --- |
+| The owner continues with the same mouse | Proportion of normal sessions containing at least one false reauthentication request |
+| Another participant continues the same task in an open session | Time from the marked handover to the request, and takeovers missed through the observation period |
+| The owner switches from mouse to touchpad | Increase in interruptions caused by a device change for the same person |
+
+Whole sessions will be split into training, calibration and test before creating windows. Participants will complete the same tasks to reduce page-route shortcuts. Models will use the same target false-request rate on calibration. Test results will report the observed false-request rate, takeover detection rate and median delay among detected takeovers.
+
+## Work allocation
+
+| Area | Initial deliverable |
+| --- | --- |
+| Behavioral biometrics and Deep Learning | Balabit session loader, movement features, baseline and 1D CNN |
+| Cybersecurity and uncertainty estimation | Browser event collection, MC Dropout, reauthentication rule and decision log |
+| Shared work | Mouse-handover protocol, touchpad control scenario and model comparison |
+
+## First milestones
+
+- [ ] Load Balabit, visualize one session and verify identifiers against public labels.
+- [ ] Train the baseline and produce an initial error table on held-out sessions.
+- [ ] Build a test page and record an ordinary session and a mouse-handover session. Store the handover annotation separately from model inputs.
+
+The first demonstration should replay a recorded session and show the actual user-change time, model scores and reauthentication decision on a common timeline.

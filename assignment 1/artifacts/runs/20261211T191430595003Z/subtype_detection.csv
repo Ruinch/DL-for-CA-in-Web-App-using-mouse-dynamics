@@ -1,0 +1,136 @@
+model,seed,subtype,support,correct_detection_rate
+logistic,42,BENIGN,18420,0.972258414766558
+logistic,42,DDoS,19113,0.5815936796944488
+logistic,42,PortScan,23774,0.4862454782535543
+logistic,42,Bot,0,
+logistic,42,Infiltration,0,
+logistic,42,Web Attack - Brute Force,0,
+logistic,42,Web Attack - XSS,0,
+logistic,42,Web Attack - Sql Injection,0,
+logistic,42,FTP-Patator,0,
+logistic,42,SSH-Patator,0,
+logistic,42,DoS slowloris,0,
+logistic,42,DoS Slowhttptest,0,
+logistic,42,DoS Hulk,0,
+logistic,42,DoS GoldenEye,0,
+logistic,42,Heartbleed,0,
+logistic,1024,BENIGN,18420,0.972258414766558
+logistic,1024,DDoS,19113,0.5815936796944488
+logistic,1024,PortScan,23774,0.4862454782535543
+logistic,1024,Bot,0,
+logistic,1024,Infiltration,0,
+logistic,1024,Web Attack - Brute Force,0,
+logistic,1024,Web Attack - XSS,0,
+logistic,1024,Web Attack - Sql Injection,0,
+logistic,1024,FTP-Patator,0,
+logistic,1024,SSH-Patator,0,
+logistic,1024,DoS slowloris,0,
+logistic,1024,DoS Slowhttptest,0,
+logistic,1024,DoS Hulk,0,
+logistic,1024,DoS GoldenEye,0,
+logistic,1024,Heartbleed,0,
+logistic,2026,BENIGN,18420,0.972258414766558
+logistic,2026,DDoS,19113,0.5815936796944488
+logistic,2026,PortScan,23774,0.4862454782535543
+logistic,2026,Bot,0,
+logistic,2026,Infiltration,0,
+logistic,2026,Web Attack - Brute Force,0,
+logistic,2026,Web Attack - XSS,0,
+logistic,2026,Web Attack - Sql Injection,0,
+logistic,2026,FTP-Patator,0,
+logistic,2026,SSH-Patator,0,
+logistic,2026,DoS slowloris,0,
+logistic,2026,DoS Slowhttptest,0,
+logistic,2026,DoS Hulk,0,
+logistic,2026,DoS GoldenEye,0,
+logistic,2026,Heartbleed,0,
+tree,42,BENIGN,18420,0.9993485342019544
+tree,42,DDoS,19113,0.21566473081148957
+tree,42,PortScan,23774,0.0035753343989231934
+tree,42,Bot,0,
+tree,42,Infiltration,0,
+tree,42,Web Attack - Brute Force,0,
+tree,42,Web Attack - XSS,0,
+tree,42,Web Attack - Sql Injection,0,
+tree,42,FTP-Patator,0,
+tree,42,SSH-Patator,0,
+tree,42,DoS slowloris,0,
+tree,42,DoS Slowhttptest,0,
+tree,42,DoS Hulk,0,
+tree,42,DoS GoldenEye,0,
+tree,42,Heartbleed,0,
+tree,1024,BENIGN,18420,0.999185667752443
+tree,1024,DDoS,19113,0.3670799979071836
+tree,1024,PortScan,23774,0.0045007150668797844
+tree,1024,Bot,0,
+tree,1024,Infiltration,0,
+tree,1024,Web Attack - Brute Force,0,
+tree,1024,Web Attack - XSS,0,
+tree,1024,Web Attack - Sql Injection,0,
+tree,1024,FTP-Patator,0,
+tree,1024,SSH-Patator,0,
+tree,1024,DoS slowloris,0,
+tree,1024,DoS Slowhttptest,0,
+tree,1024,DoS Hulk,0,
+tree,1024,DoS GoldenEye,0,
+tree,1024,Heartbleed,0,
+tree,2026,BENIGN,18420,0.9991313789359392
+tree,2026,DDoS,19113,0.23010516402448594
+tree,2026,PortScan,23774,0.003953899217632708
+tree,2026,Bot,0,
+tree,2026,Infiltration,0,
+tree,2026,Web Attack - Brute Force,0,
+tree,2026,Web Attack - XSS,0,
+tree,2026,Web Attack - Sql Injection,0,
+tree,2026,FTP-Patator,0,
+tree,2026,SSH-Patator,0,
+tree,2026,DoS slowloris,0,
+tree,2026,DoS Slowhttptest,0,
+tree,2026,DoS Hulk,0,
+tree,2026,DoS GoldenEye,0,
+tree,2026,Heartbleed,0,
+mlp,42,BENIGN,18420,0.9999457111834962
+mlp,42,DDoS,19113,0.10307120807827133
+mlp,42,PortScan,23774,0.0
+mlp,42,Bot,0,
+mlp,42,Infiltration,0,
+mlp,42,Web Attack - Brute Force,0,
+mlp,42,Web Attack - XSS,0,
+mlp,42,Web Attack - Sql Injection,0,
+mlp,42,FTP-Patator,0,
+mlp,42,SSH-Patator,0,
+mlp,42,DoS slowloris,0,
+mlp,42,DoS Slowhttptest,0,
+mlp,42,DoS Hulk,0,
+mlp,42,DoS GoldenEye,0,
+mlp,42,Heartbleed,0,
+mlp,1024,BENIGN,18420,1.0
+mlp,1024,DDoS,19113,0.3796368963532674
+mlp,1024,PortScan,23774,0.00021031378817195257
+mlp,1024,Bot,0,
+mlp,1024,Infiltration,0,
+mlp,1024,Web Attack - Brute Force,0,
+mlp,1024,Web Attack - XSS,0,
+mlp,1024,Web Attack - Sql Injection,0,
+mlp,1024,FTP-Patator,0,
+mlp,1024,SSH-Patator,0,
+mlp,1024,DoS slowloris,0,
+mlp,1024,DoS Slowhttptest,0,
+mlp,1024,DoS Hulk,0,
+mlp,1024,DoS GoldenEye,0,
+mlp,1024,Heartbleed,0,
+mlp,2026,BENIGN,18420,1.0
+mlp,2026,DDoS,19113,0.26788050018312143
+mlp,2026,PortScan,23774,0.0005047530916126861
+mlp,2026,Bot,0,
+mlp,2026,Infiltration,0,
+mlp,2026,Web Attack - Brute Force,0,
+mlp,2026,Web Attack - XSS,0,
+mlp,2026,Web Attack - Sql Injection,0,
+mlp,2026,FTP-Patator,0,
+mlp,2026,SSH-Patator,0,
+mlp,2026,DoS slowloris,0,
+mlp,2026,DoS Slowhttptest,0,
+mlp,2026,DoS Hulk,0,
+mlp,2026,DoS GoldenEye,0,
+mlp,2026,Heartbleed,0,

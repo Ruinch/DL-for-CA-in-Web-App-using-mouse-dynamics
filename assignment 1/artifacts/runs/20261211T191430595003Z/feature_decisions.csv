@@ -1,0 +1,90 @@
+feature,decision,reason,train_dominant_share,near_constant_on_train,train_univariate_ap,review_for_shortcuts
+Flow ID,metadata only,identity or capture-time shortcut,,,,
+Source IP,metadata only,identity or capture-time shortcut,,,,
+Source Port,metadata only,identity or capture-time shortcut,,,,
+Destination IP,metadata only,identity or capture-time shortcut,,,,
+Destination Port,metadata only,identity or capture-time shortcut,,,,
+Protocol,one-hot encoded,protocol identifiers have no numeric ordering,,,,
+Timestamp,metadata only,identity or capture-time shortcut,,,,
+Label,target only,binary target; original subtype retained in metadata,,,,
+Flow Duration,retain,flow statistic available at completed-flow inference,0.035835522943409484,False,0.3051261065074512,False
+Total Fwd Packets,retain,flow statistic available at completed-flow inference,0.40829267768103267,False,0.209047655921043,False
+Total Backward Packets,retain,flow statistic available at completed-flow inference,0.2831748330459657,False,0.21783237584887216,False
+Total Length of Fwd Packets,retain,flow statistic available at completed-flow inference,0.1698898443913123,False,0.1715815589747338,False
+Total Length of Bwd Packets,retain,flow statistic available at completed-flow inference,0.2770200273148629,False,0.47481739523354904,False
+Fwd Packet Length Max,retain,flow statistic available at completed-flow inference,0.1698898443913123,False,0.1899515530746534,False
+Fwd Packet Length Min,retain,flow statistic available at completed-flow inference,0.513200391441343,False,0.26924805459972867,False
+Fwd Packet Length Mean,retain,flow statistic available at completed-flow inference,0.1698898443913123,False,0.1678571044188695,False
+Fwd Packet Length Std,retain,flow statistic available at completed-flow inference,0.6163014528495998,False,0.22142025017944444,False
+Bwd Packet Length Max,retain,flow statistic available at completed-flow inference,0.2770200273148629,False,0.6407274328874841,False
+Bwd Packet Length Min,retain,flow statistic available at completed-flow inference,0.5607934931838304,False,0.2573786127786254,False
+Bwd Packet Length Mean,retain,flow statistic available at completed-flow inference,0.2770200273148629,False,0.6377551425384513,False
+Bwd Packet Length Std,retain,flow statistic available at completed-flow inference,0.6910373554050808,False,0.6666087177125923,False
+Flow Bytes/s,retain,flow statistic available at completed-flow inference,0.16449517246329995,False,0.25507741194445377,False
+Flow Packets/s,retain,flow statistic available at completed-flow inference,0.024690427479272102,False,0.4455579836398496,False
+Flow IAT Mean,retain,flow statistic available at completed-flow inference,0.03555950661184576,False,0.43562535630338595,False
+Flow IAT Std,retain,flow statistic available at completed-flow inference,0.3216701497298983,False,0.4936695047454728,False
+Flow IAT Max,retain,flow statistic available at completed-flow inference,0.03859927088672935,False,0.5672799482816773,False
+Flow IAT Min,retain,flow statistic available at completed-flow inference,0.23759270743344243,False,0.22601702645968885,False
+Fwd IAT Total,retain,flow statistic available at completed-flow inference,0.20123024422068403,False,0.3278346057892735,False
+Fwd IAT Mean,retain,flow statistic available at completed-flow inference,0.20123024422068403,False,0.46361431407693493,False
+Fwd IAT Std,retain,flow statistic available at completed-flow inference,0.6061784642738082,False,0.6012066365021199,False
+Fwd IAT Max,retain,flow statistic available at completed-flow inference,0.20123024422068403,False,0.5862925912472091,False
+Fwd IAT Min,retain,flow statistic available at completed-flow inference,0.21469410579670142,False,0.15134208466567473,False
+Bwd IAT Total,retain,flow statistic available at completed-flow inference,0.4072459663977001,False,0.2018075758579762,False
+Bwd IAT Mean,retain,flow statistic available at completed-flow inference,0.4072459663977001,False,0.2465365964117085,False
+Bwd IAT Std,retain,flow statistic available at completed-flow inference,0.690255906570264,False,0.32891452370035995,False
+Bwd IAT Max,retain,flow statistic available at completed-flow inference,0.4072459663977001,False,0.30621118699927974,False
+Bwd IAT Min,retain,flow statistic available at completed-flow inference,0.4106621165792615,False,0.18198522451521643,False
+Fwd PSH Flags,retain,flow statistic available at completed-flow inference,0.9449974728374837,False,0.1491010743106005,False
+Bwd PSH Flags,drop,all missing or constant on Train,1.0,True,,False
+Fwd URG Flags,drop,all missing or constant on Train,1.0,True,,False
+Bwd URG Flags,drop,all missing or constant on Train,1.0,True,,False
+Fwd Header Length,retain,flow statistic available at completed-flow inference,0.20348855966075083,False,0.2330996169228356,False
+Bwd Header Length,retain,flow statistic available at completed-flow inference,0.1628532202502787,False,0.2433461972488929,False
+Fwd Packets/s,retain,flow statistic available at completed-flow inference,0.024049267122870283,False,0.4494971741501493,False
+Bwd Packets/s,retain,flow statistic available at completed-flow inference,0.16317583674171682,False,0.3100271356710977,False
+Min Packet Length,retain,flow statistic available at completed-flow inference,0.5243449989066885,False,0.27516995903400293,False
+Max Packet Length,retain,flow statistic available at completed-flow inference,0.1650075814875488,False,0.6240936397310485,False
+Packet Length Mean,retain,flow statistic available at completed-flow inference,0.1650075814875488,False,0.5095641079825999,False
+Packet Length Std,retain,flow statistic available at completed-flow inference,0.26300771770340076,False,0.649721451716678,False
+Packet Length Variance,retain,flow statistic available at completed-flow inference,0.26300771770340076,False,0.6497388009819027,False
+FIN Flag Count,retain,flow statistic available at completed-flow inference,0.9508726776093401,False,0.25640351452844634,False
+SYN Flag Count,retain,flow statistic available at completed-flow inference,0.9449974728374837,False,0.1491010743106005,False
+RST Flag Count,retain,flow statistic available at completed-flow inference,0.9997454914345322,True,0.1446406930132163,False
+PSH Flag Count,retain,flow statistic available at completed-flow inference,0.7664650911033125,False,0.1589350756112885,False
+ACK Flag Count,retain,flow statistic available at completed-flow inference,0.6493553047112761,False,0.21918187557108337,False
+URG Flag Count,retain,flow statistic available at completed-flow inference,0.8976051102452244,False,0.15840818905377926,False
+CWE Flag Count,drop,all missing or constant on Train,1.0,True,,False
+ECE Flag Count,retain,flow statistic available at completed-flow inference,0.9997419068068495,True,0.1446412116301,False
+Down/Up Ratio,retain,flow statistic available at completed-flow inference,0.5760460839734881,False,0.2004204547099433,False
+Average Packet Size,retain,flow statistic available at completed-flow inference,0.1650075814875488,False,0.5328253069719199,False
+Avg Fwd Segment Size,retain,flow statistic available at completed-flow inference,0.1698898443913123,False,0.16785681860772747,False
+Avg Bwd Segment Size,retain,flow statistic available at completed-flow inference,0.2770200273148629,False,0.6377551425173028,False
+Fwd Header Length.1,drop,equal to Fwd Header Length on Train,0.20348855966075083,False,0.2330996169228356,False
+Fwd Avg Bytes/Bulk,drop,all missing or constant on Train,1.0,True,,False
+Fwd Avg Packets/Bulk,drop,all missing or constant on Train,1.0,True,,False
+Fwd Avg Bulk Rate,drop,all missing or constant on Train,1.0,True,,False
+Bwd Avg Bytes/Bulk,drop,all missing or constant on Train,1.0,True,,False
+Bwd Avg Packets/Bulk,drop,all missing or constant on Train,1.0,True,,False
+Bwd Avg Bulk Rate,drop,all missing or constant on Train,1.0,True,,False
+Subflow Fwd Packets,retain,flow statistic available at completed-flow inference,0.40829267768103267,False,0.209047655921043,False
+Subflow Fwd Bytes,retain,flow statistic available at completed-flow inference,0.1698898443913123,False,0.1715815589747338,False
+Subflow Bwd Packets,retain,flow statistic available at completed-flow inference,0.2831748330459657,False,0.21783237584887216,False
+Subflow Bwd Bytes,retain,flow statistic available at completed-flow inference,0.2770200273148629,False,0.47481739523354904,False
+Init_Win_bytes_forward,retain,flow statistic available at completed-flow inference,0.3686897110431625,False,0.18770871484244067,False
+Init_Win_bytes_backward,retain,flow statistic available at completed-flow inference,0.5281267811118798,False,0.2465485937051427,False
+act_data_pkt_fwd,retain,flow statistic available at completed-flow inference,0.380483136119067,False,0.14404243069838205,False
+min_seg_size_forward,retain,flow statistic available at completed-flow inference,0.48918697059529914,False,0.17497190813115016,False
+Active Mean,retain,flow statistic available at completed-flow inference,0.7872057468751008,False,0.19607706775924685,False
+Active Std,retain,flow statistic available at completed-flow inference,0.9185249974011449,False,0.15615538315938418,False
+Active Max,retain,flow statistic available at completed-flow inference,0.7872057468751008,False,0.19395497580017912,False
+Active Min,retain,flow statistic available at completed-flow inference,0.7872057468751008,False,0.19407475453648823,False
+Idle Mean,retain,flow statistic available at completed-flow inference,0.7827500546655721,False,0.5516103383646002,False
+Idle Std,retain,flow statistic available at completed-flow inference,0.9149869698783736,False,0.15891546887419825,False
+Idle Max,retain,flow statistic available at completed-flow inference,0.7827500546655721,False,0.5534430093846621,False
+Idle Min,retain,flow statistic available at completed-flow inference,0.7827500546655721,False,0.5469774653091894,False
+protocol_icmp,drop,all missing or constant on Train,1.0,True,,False
+protocol_tcp,retain,flow statistic available at completed-flow inference,0.6313102889568375,False,0.22905357832337778,False
+protocol_udp,retain,flow statistic available at completed-flow inference,0.6315432897562094,False,0.2289690715797958,False
+protocol_other,retain,flow statistic available at completed-flow inference,0.9997669992006281,True,0.14463758139001234,False

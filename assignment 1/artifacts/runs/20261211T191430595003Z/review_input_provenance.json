@@ -1,0 +1,11 @@
+{
+  "method": "Original CSV hashes and row fingerprints; saved fitted preprocessing; no fitting or training",
+  "reconstructed_array_sha256": {
+    "validation": "eecdc2d2f52f8057931badb0045b28208515848df5306f20a31fae67e62256e6",
+    "test": "86b093cfd8a74425abaa1b375a6419463a3733750deb6f7830d5a6ec9346ffd2"
+  },
+  "matches_original_npz_sha256": {
+    "validation": true,
+    "test": true
+  }
+}

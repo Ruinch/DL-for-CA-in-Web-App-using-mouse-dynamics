@@ -1,0 +1,14 @@
+{
+  "models": [
+    "logistic",
+    "tree",
+    "mlp"
+  ],
+  "seeds": [
+    42,
+    1024,
+    2026
+  ],
+  "observed_error_cases": 3,
+  "meets_three_error_case_requirement": true
+}

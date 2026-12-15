@@ -1,0 +1,13 @@
+_source,_row,Label
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,18889,DDoS
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,231841,BENIGN
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,79936,BENIGN
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,73483,BENIGN
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,128019,PortScan
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,179656,PortScan
+Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv,232243,BENIGN
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,5953,BENIGN
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,62203,DDoS
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,114211,DDoS
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,165671,BENIGN
+Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv,225735,BENIGN

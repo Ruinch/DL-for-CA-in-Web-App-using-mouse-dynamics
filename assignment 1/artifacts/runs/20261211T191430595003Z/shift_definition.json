@@ -1,0 +1,34 @@
+{
+  "feature": "Flow Packets/s",
+  "threshold_train_quantile": 0.95,
+  "threshold": 666666.6666666666,
+  "excluded_from_rate_slices_nonfinite_rows": 48,
+  "slices": {
+    "full_test": {
+      "rows": 61307,
+      "groups": 38907,
+      "class_counts": {
+        "PortScan": 23774,
+        "DDoS": 19113,
+        "BENIGN": 18420
+      }
+    },
+    "high_rate": {
+      "rows": 943,
+      "groups": 846,
+      "class_counts": {
+        "BENIGN": 749,
+        "PortScan": 194
+      }
+    },
+    "ordinary_rate": {
+      "rows": 60316,
+      "groups": 38611,
+      "class_counts": {
+        "PortScan": 23562,
+        "DDoS": 19113,
+        "BENIGN": 17641
+      }
+    }
+  }
+}

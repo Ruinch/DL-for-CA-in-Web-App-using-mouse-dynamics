@@ -1,0 +1,13 @@
+{
+  "criterion": "maximum validation AP; first candidate wins exact ties",
+  "chosen": {
+    "candidate": 1,
+    "parameters": {
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 100
+    },
+    "validation_ap": 0.011052525249920979,
+    "train_seconds": 22.78476075800006
+  },
+  "tuning_wall_seconds": 160.09443530200008
+}

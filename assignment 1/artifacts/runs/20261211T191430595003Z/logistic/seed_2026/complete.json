@@ -1,0 +1,41 @@
+{
+  "train_seconds": 5.536376754000003,
+  "training_device": "cpu",
+  "trainable_parameters": null,
+  "warnings": [],
+  "inference_ms_per_1000": 0.45602350002127423,
+  "inference_iqr_ms_per_1000": 0.032866999987390955,
+  "inference_actual_batch_size": 1000,
+  "inference_repeats": 30,
+  "inference_device": "cpu",
+  "model": "logistic",
+  "seed": 2026,
+  "parameters": {
+    "C": 0.01
+  },
+  "threshold": 0.9572261727471437,
+  "target_validation_fpr": 0.01,
+  "validation_metrics": {
+    "rows": 58319,
+    "attacks": 360,
+    "attack_prevalence": 0.006172945352286562,
+    "ap": 0.011896311888657361,
+    "pr_auc_trapezoid": 0.011627179007408766,
+    "precision": 0.08955223880597014,
+    "recall": 0.03333333333333333,
+    "macro_f1": 0.5222681476519724,
+    "weighted_f1": 0.9901052342412536,
+    "fpr": 0.0021049362480374057,
+    "tn": 57837,
+    "fp": 122,
+    "fn": 348,
+    "tp": 12,
+    "threshold": 0.9572261727471437,
+    "metric_note": "AP requires both classes; precision requires predicted attacks; recall/FPR require their respective true class."
+  },
+  "prepared_array_hashes": {
+    "train": "fde1050d9144d1b943234a17a46e497e2d754c1c83f12917b0b0e31f951da1c5",
+    "validation": "eecdc2d2f52f8057931badb0045b28208515848df5306f20a31fae67e62256e6",
+    "test": "86b093cfd8a74425abaa1b375a6419463a3733750deb6f7830d5a6ec9346ffd2"
+  }
+}

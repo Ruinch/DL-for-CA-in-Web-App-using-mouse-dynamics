@@ -1,0 +1,24 @@
+{
+  "array_sha256": {
+    "train": "fde1050d9144d1b943234a17a46e497e2d754c1c83f12917b0b0e31f951da1c5",
+    "validation": "eecdc2d2f52f8057931badb0045b28208515848df5306f20a31fae67e62256e6",
+    "test": "86b093cfd8a74425abaa1b375a6419463a3733750deb6f7830d5a6ec9346ffd2"
+  },
+  "code_sha256": {
+    "dlc/download.py": "75df3b747788b2d9a8f27dbe2d7efca6c0c6dbb0875faf52954659ff955c10ac",
+    "dlc/training.py": "3115787eae0d8cc6044ef5f180ebd7b60d2e5028250e3e471356ca63b263ec24",
+    "dlc/metrics.py": "18ae1671aad7fdbe40bfb4cfd08d71f34b0338f18d49f1681642d480af83b738",
+    "dlc/common.py": "0e025c9d3a75fe25cf45abc5f8e37d15b62815c4434a84becf02dc09c7c293fa",
+    "dlc/split.py": "33cc806199a5deb7725c3e4c8d6a094d116a88591c8fcf25b9a9aa4907149658",
+    "dlc/data.py": "56b61d8eaccc427950e964e06ab359bb25097787f415c6f9bf30ef631b6fb96d",
+    "dlc/evaluation.py": "774c105e342a1cf9b99e5370a9bbafa35d04c44dccd001d4fcf5683264507375",
+    "dlc/plots.py": "aebad84e77b4f8e7911698d4887fe122781f93fff64249f6b434731cc2612b03",
+    "dlc/__init__.py": "68f485e77b99e49b8d607e1701fc20e698cc0df35ca8c39d631997147cd2cf99",
+    "dlc/preprocessing.py": "3a603712187975ebbd3bf72e554535a48bc687e3057f64a069443756f0b518b3",
+    "dlc/models/mlp.py": "ee44b859dbd6d3b40ef88bf1418ad05336c13f754cf01b9ca01253e023aa98d1",
+    "dlc/models/logistic.py": "4457b5fb6ba666767acf48797334aef9fb3034dac368dea2d1566497c9c98d9e",
+    "dlc/models/__init__.py": "b3ef0740d9421147b2f6302889adefae3b10b2389e3ac057e6eb3370c57c7647",
+    "dlc/models/tree.py": "080a63c9cd32fc69960fd4d2143d955a566e1465b534b593f51105a7a0bc429a",
+    "run.py": "b19497345040e7c771b8502da67b99aceedcf68169c862265c4704bfa0b675d9"
+  }
+}

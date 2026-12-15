@@ -1,0 +1,38 @@
+[
+  {
+    "candidate": 0,
+    "parameters": {
+      "lr": 0.0003,
+      "weight_decay": 0.0001
+    },
+    "validation_ap": 0.009003517724232525,
+    "train_seconds": 44.754677339999944
+  },
+  {
+    "candidate": 1,
+    "parameters": {
+      "lr": 0.0003,
+      "weight_decay": 0.01
+    },
+    "validation_ap": 0.009001433708546924,
+    "train_seconds": 43.88211917500007
+  },
+  {
+    "candidate": 2,
+    "parameters": {
+      "lr": 0.001,
+      "weight_decay": 0.0001
+    },
+    "validation_ap": 0.010545094361173245,
+    "train_seconds": 128.96694002200002
+  },
+  {
+    "candidate": 3,
+    "parameters": {
+      "lr": 0.001,
+      "weight_decay": 0.01
+    },
+    "validation_ap": 0.014194912647790934,
+    "train_seconds": 116.74240850599995
+  }
+]

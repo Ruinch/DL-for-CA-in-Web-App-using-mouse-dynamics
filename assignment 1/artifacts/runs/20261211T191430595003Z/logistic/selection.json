@@ -1,0 +1,12 @@
+{
+  "criterion": "maximum validation AP; first candidate wins exact ties",
+  "chosen": {
+    "candidate": 0,
+    "parameters": {
+      "C": 0.01
+    },
+    "validation_ap": 0.011896311888657361,
+    "train_seconds": 7.968842060000043
+  },
+  "tuning_wall_seconds": 73.88479145899998
+}

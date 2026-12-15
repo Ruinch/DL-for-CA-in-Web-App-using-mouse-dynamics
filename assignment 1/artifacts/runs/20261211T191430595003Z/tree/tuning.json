@@ -1,0 +1,56 @@
+[
+  {
+    "candidate": 0,
+    "parameters": {
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 20
+    },
+    "validation_ap": 0.010347829537367662,
+    "train_seconds": 22.660971967000023
+  },
+  {
+    "candidate": 1,
+    "parameters": {
+      "max_leaf_nodes": 15,
+      "min_samples_leaf": 100
+    },
+    "validation_ap": 0.011052525249920979,
+    "train_seconds": 22.78476075800006
+  },
+  {
+    "candidate": 2,
+    "parameters": {
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20
+    },
+    "validation_ap": 0.009193860939161856,
+    "train_seconds": 25.719219456999895
+  },
+  {
+    "candidate": 3,
+    "parameters": {
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 100
+    },
+    "validation_ap": 0.010777046389093662,
+    "train_seconds": 25.137152929999957
+  },
+  {
+    "candidate": 4,
+    "parameters": {
+      "max_leaf_nodes": 63,
+      "min_samples_leaf": 20
+    },
+    "validation_ap": 0.009791665921946236,
+    "train_seconds": 28.979596506999997
+  },
+  {
+    "candidate": 5,
+    "parameters": {
+      "max_leaf_nodes": 63,
+      "min_samples_leaf": 100
+    },
+    "validation_ap": 0.009243376932755992,
+    "train_seconds": 29.11907724499997
+  }
+]
