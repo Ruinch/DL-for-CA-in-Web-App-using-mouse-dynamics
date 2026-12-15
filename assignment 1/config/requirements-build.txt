@@ -1,3 +1,0 @@
-# PDF build environment, separate from the numerical experiment environment.
-reportlab==4.4.10
-Pillow==13.0.0

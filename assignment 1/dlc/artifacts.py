@@ -110,7 +110,7 @@ def inspect_run(run, include_inputs=True, require_manifest=True):
             elif path.stat().st_size != details["bytes"] or digest(path) != details["sha256"]:
                 problems.append(f"Artifact integrity check failed: {name}")
     elif require_manifest:
-        problems.append("Missing artifact_manifest.json; run scripts/prepare_submission.py.")
+        problems.append("Missing artifact_manifest.json; this is not a complete saved review bundle.")
     return {"ready": not problems, "run_id": run.name,
             "required_files": len(required), "problems": problems}
 
