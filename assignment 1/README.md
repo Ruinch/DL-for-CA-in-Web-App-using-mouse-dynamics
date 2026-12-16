@@ -30,11 +30,3 @@ Alternatively, open `notebooks/Assignment1_Colab.ipynb` and upload the submissio
 
 Dataset: [CIC-IDS2017](https://www.unb.ca/cic/datasets/ids-2017.html), using a pinned [Hugging Face mirror](https://huggingface.co/datasets/Mireu-Lab/CIC-IDS). The original archive and CSV hashes, split audit, fitted preprocessing, models and predictions are stored under `artifacts/`. Its historical source snapshot matches the recorded training-code hashes.
 
-## Package
-
-```bash
-python package.py --check
-python package.py
-```
-
-The ZIP is created at `dist/assignment1_submission.zip`. Packaging checks the files, notebooks and saved experiment directly; it does not create extra status files. Generated downloads, new runs, review output, environments and ZIPs are excluded from Git.
