@@ -16,7 +16,7 @@ EXCLUDED = {"data", "results", "review", "dist", ".venv", "__pycache__", ".ipynb
 REQUIRED = (
     ".gitattributes", "README.md", "requirements.txt", "run.py", "package.py", "config/config.json",
     "notebooks/Assignment1_Submission.ipynb", "notebooks/Assignment1_Colab.ipynb",
-    "reports/Assignment1_Report.pdf", "examples/flows.csv", "examples/flows_expected.csv",
+    "reports/DLC_Assignment_1_Report.pdf", "examples/flows.csv", "examples/flows_expected.csv",
 )
 MODULES = (
     "__init__.py", "artifacts.py", "common.py", "data.py", "download.py", "evaluation.py",
@@ -41,7 +41,7 @@ def check(project=ROOT):
         problems.append(str(error))
     required = REQUIRED + tuple("dlc/" + name for name in MODULES)
     problems.extend("Missing file: " + name for name in required if not (project / name).is_file())
-    pdf = project / "reports/Assignment1_Report.pdf"
+    pdf = project / "reports/DLC_Assignment_1_Report.pdf"
     if pdf.is_file():
         data = pdf.read_bytes()
         if not data.startswith(b"%PDF-") or b"%%EOF" not in data[-1024:]:

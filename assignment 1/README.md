@@ -4,7 +4,7 @@
 
 Binary BENIGN/ATTACK classification on CIC-IDS2017 using Logistic Regression, Histogram Gradient Boosting and a residual PyTorch MLP, each trained with three seeds.
 
-- [Report PDF](reports/Assignment1_Report.pdf)
+- [Report PDF](reports/DLC_Assignment_1_Report.pdf)
 - [Submission notebook](notebooks/Assignment1_Submission.ipynb)
 
 ## Run
