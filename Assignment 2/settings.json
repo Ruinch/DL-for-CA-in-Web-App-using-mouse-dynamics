@@ -1,0 +1,12 @@
+{
+  "seed": 42,
+  "cpu_threads": 4,
+  "batch_size": 256,
+  "max_epochs": 10,
+  "patience": 2,
+  "learning_rate": 0.001,
+  "length_quantile": 0.95,
+  "tfidf_max_features": 200000,
+  "hdfs_sample_size": 150000,
+  "team": "Ersainov_Rashid"
+}
