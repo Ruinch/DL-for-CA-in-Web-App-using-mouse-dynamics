@@ -1,7 +1,7 @@
 {
   ".gitignore": "409fb0ca6ece2f5dfe60b858a3468c35ac61ec5ad30385fc7c9d4b43708e7fb7",
   "DLC_A2_Ersainov_Rashid_report.pdf": "50bc621840642b26f24c2acaa1d9eeafcd1792bcd59f6d9d93664d2c87005780",
-  "README.md": "c24f6cd4a6f24397c7f49f5beadb25fcb866aa9ecba7aa01aa4d143fc367495d",
+  "README.md": "83b305d7e8db165b4a33afb982229d13b3841cf0b38790d0ff2acb320f79dbb1",
   "detectors/__init__.py": "4211c3a64c6f253fe815d96249f9e19642f1921dcd58437060b5c6352e9f961f",
   "detectors/checks.py": "e459f7d87e11869b12f4ebc9ec6d47b50661db0f92f3b9acc7b2ca8d7f936214",
   "detectors/common.py": "79368b262f54b67572bacd7687d5ca4c1b794e36bc95e9aea62507ede178fd3e",
