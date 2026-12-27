@@ -1,0 +1,9 @@
+{
+  "manual_candidate_probes_before_final": 30,
+  "initial_evasions": 0,
+  "initial_false_alarms": 5,
+  "final_selection": "Five working evasions and five false alarms, constructed manually against the fixed CNN.",
+  "protocol": "Only fictional URL strings were scored. No URL was opened or resolved. No model, threshold, training split or Test results were changed during red-team development.",
+  "source_sha256": "279a954e54be83f60996fc0c15793c7dfa319eb34aa302646a4b45fdd8876b7d",
+  "model_sha256": "65236bdeef8d42134fdfcc1729ef02d4a6ab00aec2e559aa5a7394149acac3d8"
+}

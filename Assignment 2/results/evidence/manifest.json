@@ -1,0 +1,252 @@
+[
+  {
+    "name": "A1_1_data",
+    "title": "Task 1: class statistics and comparison",
+    "notebook": "01_urls_baseline.ipynb",
+    "cell_indices": [
+      3,
+      4
+    ],
+    "execution_counts": [
+      2,
+      3
+    ],
+    "notebook_sha256": "141b32d952af7b1a0050230df79602a4b509bbf2a068247b982c066f0a85ac2f"
+  },
+  {
+    "name": "A1_2_split_baseline",
+    "title": "Task 1: zero overlap, baseline and format check",
+    "notebook": "01_urls_baseline.ipynb",
+    "cell_indices": [
+      5,
+      7
+    ],
+    "execution_counts": [
+      4,
+      5
+    ],
+    "notebook_sha256": "141b32d952af7b1a0050230df79602a4b509bbf2a068247b982c066f0a85ac2f"
+  },
+  {
+    "name": "A2_1_model",
+    "title": "Task 2: CNN model and parameter count",
+    "notebook": "02_char_cnn.ipynb",
+    "cell_indices": [
+      3
+    ],
+    "execution_counts": [
+      2
+    ],
+    "notebook_sha256": "dd7e36365dd7696f5b86883998306c9952fc63e7da46e681831182dff0750f13"
+  },
+  {
+    "name": "A2_2_loop",
+    "title": "Task 2: actual training loop",
+    "notebook": "02_char_cnn.ipynb",
+    "cell_indices": [
+      5
+    ],
+    "execution_counts": [
+      3
+    ],
+    "notebook_sha256": "dd7e36365dd7696f5b86883998306c9952fc63e7da46e681831182dff0750f13"
+  },
+  {
+    "name": "A2_3_learning",
+    "title": "Task 2: training history and learning curves",
+    "notebook": "02_char_cnn.ipynb",
+    "cell_indices": [
+      6,
+      7
+    ],
+    "execution_counts": [
+      4,
+      5
+    ],
+    "notebook_sha256": "dd7e36365dd7696f5b86883998306c9952fc63e7da46e681831182dff0750f13"
+  },
+  {
+    "name": "A2_4_test",
+    "title": "Task 2: fixed-threshold Test results",
+    "notebook": "02_char_cnn.ipynb",
+    "cell_indices": [
+      9
+    ],
+    "execution_counts": [
+      6
+    ],
+    "notebook_sha256": "dd7e36365dd7696f5b86883998306c9952fc63e7da46e681831182dff0750f13"
+  },
+  {
+    "name": "A3_1_redteam",
+    "title": "Task 3: five evasions and five false alarms",
+    "notebook": "03_redteam.ipynb",
+    "cell_indices": [
+      3
+    ],
+    "execution_counts": [
+      2
+    ],
+    "notebook_sha256": "67ac99e86a82f9f8cd8ce774c3034838476a051647efb949962c42f6b98f39aa"
+  },
+  {
+    "name": "A3_2_controls",
+    "title": "Task 3: retained-prefix and short-userinfo controls",
+    "notebook": "03_redteam.ipynb",
+    "cell_indices": [
+      5
+    ],
+    "execution_counts": [
+      3
+    ],
+    "notebook_sha256": "67ac99e86a82f9f8cd8ce774c3034838476a051647efb949962c42f6b98f39aa"
+  },
+  {
+    "name": "A4_1_data",
+    "title": "Task 4: sample statistics and block split",
+    "notebook": "04_hdfs_rnn.ipynb",
+    "cell_indices": [
+      3
+    ],
+    "execution_counts": [
+      2
+    ],
+    "notebook_sha256": "e993ed5ac5dad0b94a002bfa5cf7193d9c42c00f071d876b564b2239a65c3986"
+  },
+  {
+    "name": "A4_2_model",
+    "title": "Task 4: packed GRU and parameter count",
+    "notebook": "04_hdfs_rnn.ipynb",
+    "cell_indices": [
+      5
+    ],
+    "execution_counts": [
+      3
+    ],
+    "notebook_sha256": "e993ed5ac5dad0b94a002bfa5cf7193d9c42c00f071d876b564b2239a65c3986"
+  },
+  {
+    "name": "A4_3_learning",
+    "title": "Task 4: GRU history and learning curves",
+    "notebook": "04_hdfs_rnn.ipynb",
+    "cell_indices": [
+      6
+    ],
+    "execution_counts": [
+      4
+    ],
+    "notebook_sha256": "e993ed5ac5dad0b94a002bfa5cf7193d9c42c00f071d876b564b2239a65c3986"
+  },
+  {
+    "name": "A4_4_test",
+    "title": "Task 4: all-block and unseen-sequence Test results",
+    "notebook": "04_hdfs_rnn.ipynb",
+    "cell_indices": [
+      8
+    ],
+    "execution_counts": [
+      5
+    ],
+    "notebook_sha256": "e993ed5ac5dad0b94a002bfa5cf7193d9c42c00f071d876b564b2239a65c3986"
+  },
+  {
+    "name": "A4_5_order",
+    "title": "Task 4: event-order controls",
+    "notebook": "04_hdfs_rnn.ipynb",
+    "cell_indices": [
+      10
+    ],
+    "execution_counts": [
+      6
+    ],
+    "notebook_sha256": "e993ed5ac5dad0b94a002bfa5cf7193d9c42c00f071d876b564b2239a65c3986"
+  },
+  {
+    "name": "A4_6_detected",
+    "title": "Task 4: detected anomaly 1, full events and templates",
+    "notebook": "04_hdfs_rnn.ipynb",
+    "cell_indices": [
+      13
+    ],
+    "execution_counts": [
+      8
+    ],
+    "notebook_sha256": "e993ed5ac5dad0b94a002bfa5cf7193d9c42c00f071d876b564b2239a65c3986"
+  },
+  {
+    "name": "A4_7_detected",
+    "title": "Task 4: detected anomaly 2, full events and templates",
+    "notebook": "04_hdfs_rnn.ipynb",
+    "cell_indices": [
+      14
+    ],
+    "execution_counts": [
+      9
+    ],
+    "notebook_sha256": "e993ed5ac5dad0b94a002bfa5cf7193d9c42c00f071d876b564b2239a65c3986"
+  },
+  {
+    "name": "A4_8_missed",
+    "title": "Task 4: missed anomaly, full events and templates",
+    "notebook": "04_hdfs_rnn.ipynb",
+    "cell_indices": [
+      15
+    ],
+    "execution_counts": [
+      10
+    ],
+    "notebook_sha256": "e993ed5ac5dad0b94a002bfa5cf7193d9c42c00f071d876b564b2239a65c3986"
+  },
+  {
+    "name": "A5_1_urls",
+    "title": "Task 5: predict.py commands and URL output rows",
+    "notebook": "05_handover.ipynb",
+    "cell_indices": [
+      3,
+      4
+    ],
+    "execution_counts": [
+      2,
+      3
+    ],
+    "notebook_sha256": "fbcd8fb006b6c4712569219acb5308c926fb4b7578ac8b5481408b70d6937330"
+  },
+  {
+    "name": "A5_2_logs",
+    "title": "Task 5: predict.py commands and HDFS output rows",
+    "notebook": "05_handover.ipynb",
+    "cell_indices": [
+      3,
+      5
+    ],
+    "execution_counts": [
+      2,
+      4
+    ],
+    "notebook_sha256": "fbcd8fb006b6c4712569219acb5308c926fb4b7578ac8b5481408b70d6937330"
+  },
+  {
+    "name": "A5_3_forecasts",
+    "title": "Task 5: conditional operational forecasts",
+    "notebook": "05_handover.ipynb",
+    "cell_indices": [
+      7
+    ],
+    "execution_counts": [
+      5
+    ],
+    "notebook_sha256": "fbcd8fb006b6c4712569219acb5308c926fb4b7578ac8b5481408b70d6937330"
+  },
+  {
+    "name": "A5_4_checks",
+    "title": "Task 5: integrity and inference replay checks",
+    "notebook": "05_handover.ipynb",
+    "cell_indices": [
+      9
+    ],
+    "execution_counts": [
+      6
+    ],
+    "notebook_sha256": "fbcd8fb006b6c4712569219acb5308c926fb4b7578ac8b5481408b70d6937330"
+  }
+]

@@ -1,11 +1,13 @@
 """Shared experiment settings, metrics and deterministic training utilities."""
 
+import base64
 import hashlib
 import json
 import os
 from pathlib import Path
 import random
 import re
+from tempfile import gettempdir
 
 import numpy as np
 import torch
@@ -16,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 RESULTS = ROOT / 'results'
 MODELS = ROOT / 'models'
-FIGURES = RESULTS / 'figures'
+FIGURES = Path(gettempdir()) / 'dlc-a2-plots' / hashlib.sha256(str(ROOT).encode()).hexdigest()[:12]
 
 
 def settings():
@@ -35,7 +37,37 @@ def configure():
     torch.use_deterministic_algorithms(True)
     for directory in (DATA, RESULTS, MODELS, FIGURES, ROOT / 'examples'):
         directory.mkdir(parents=True, exist_ok=True)
+    restore_notebook_figures()
     return config
+
+
+def restore_notebook_figures():
+    """Restore recorded plots to the temporary folder for cached notebook reruns."""
+    sources = {
+        '01_urls_baseline.ipynb': ['url_class_comparison.png'],
+        '02_char_cnn.ipynb': ['url_learning_curves.png', 'url_confusion_matrix.png'],
+        '04_hdfs_rnn.ipynb': ['hdfs_learning_curves.png'],
+    }
+    for notebook, names in sources.items():
+        missing = [name for name in names if not (FIGURES / name).is_file()]
+        path = ROOT / 'notebooks' / notebook
+        if not missing or not path.is_file():
+            continue
+        cells = json.loads(path.read_text(encoding='utf-8'))['cells']
+        for name in missing:
+            for cell in cells:
+                source = cell.get('source', '')
+                source = ''.join(source) if isinstance(source, list) else source
+                if name not in source:
+                    continue
+                for output in cell.get('outputs', []):
+                    encoded = output.get('data', {}).get('image/png')
+                    if encoded:
+                        encoded = ''.join(encoded) if isinstance(encoded, list) else encoded
+                        (FIGURES / name).write_bytes(base64.b64decode(encoded))
+                        break
+                if (FIGURES / name).is_file():
+                    break
 
 
 def read_json(path):

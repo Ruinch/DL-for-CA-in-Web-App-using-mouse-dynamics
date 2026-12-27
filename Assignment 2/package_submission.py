@@ -11,7 +11,7 @@ TEAM = 'Ersainov_Rashid'
 
 def main():
     required = [
-        'README.md', 'requirements.txt', 'settings.json', 'predict.py', 'run.py', 'package_submission.py',
+        'README.md', '.gitignore', 'requirements.txt', 'settings.json', 'predict.py', 'run.py', 'package_submission.py',
         'redteam_urls.csv', 'examples/hdfs_20.csv',
         'models/url_cnn.pt', 'models/url_tfidf.joblib',
         'models/hdfs_gru.pt', 'models/hdfs_counts.joblib', 'models/thresholds.json',
@@ -37,7 +37,7 @@ def main():
     if model_bytes >= 50_000_000:
         raise SystemExit('Final model artifacts exceed the 50 MB limit.')
     files = [ROOT/name for name in required]
-    for directory, suffixes in [('detectors',{'.py'}), ('results',{'.json','.csv','.txt','.npz','.png'})]:
+    for directory, suffixes in [('detectors',{'.py'}), ('results',{'.json','.csv','.txt','.npz'})]:
         files.extend(path for path in (ROOT/directory).rglob('*') if path.is_file() and path.suffix in suffixes)
     manifest_path = ROOT/'results/submission_manifest.json'
     files = sorted(set(files)-{manifest_path}, key=lambda path:path.relative_to(ROOT).as_posix())

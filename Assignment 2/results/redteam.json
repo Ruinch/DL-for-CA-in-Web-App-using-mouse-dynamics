@@ -1,9 +1,9 @@
 {
   "rows": 10,
-  "evasions": 0,
+  "evasions": 5,
   "false_alarms": 5,
   "threshold": 0.20940454304218292,
-  "source_sha256": "5ac85793c444b2b87f8a152400b16d37d175cf79d340d3ed0db6ef4c56092dce",
+  "source_sha256": "279a954e54be83f60996fc0c15793c7dfa319eb34aa302646a4b45fdd8876b7d",
   "model_sha256": "65236bdeef8d42134fdfcc1729ef02d4a6ab00aec2e559aa5a7394149acac3d8",
   "label_note": "Declared synthetic intent; no website was visited or independently verified."
 }

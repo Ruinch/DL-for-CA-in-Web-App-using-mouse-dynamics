@@ -1,0 +1,15 @@
+{
+  "hidden_casepack": "Not provided; no hidden-case performance is claimed.",
+  "email_phishing_prevalence_assumption": 0.01,
+  "url_fpr_wilson_95": [
+    7.724574218678768e-05,
+    0.0005106577444384835
+  ],
+  "url_false_alerts_per_10000_normals_wilson_95": [
+    0.7724574218678768,
+    5.106577444384835
+  ],
+  "score_interpretation": "Model score in [0,1], not a calibrated probability.",
+  "prediction_rule": "alert = score >= Validation maximum-F1 threshold",
+  "model_bytes": 3397901
+}

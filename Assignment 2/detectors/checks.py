@@ -39,6 +39,8 @@ def check(require_hdfs=True):
     saved = pd.read_csv(RESULTS / 'redteam_scored.csv')
     np.testing.assert_allclose(result['score'], saved['score'], atol=1e-7)
     assert result['alert'].tolist() == saved['alert'].tolist()
+    expected=frame['intent'].map({'phishing':1,'legitimate':0}).to_numpy()
+    assert np.all(result['alert'].to_numpy()!=expected)
     for invalid in (pd.DataFrame({'other':['x']}), pd.DataFrame({'url':['x'],'events':['E1']}), pd.DataFrame({'url':['']})):
         try:
             score_frame(invalid)
@@ -78,6 +80,16 @@ def check(require_hdfs=True):
         assert scored['alert'].tolist() == saved['alert'].tolist()
         assert len(sample) == 20
         assert not any(read_json(RESULTS / 'hdfs_audit.json')['block_overlap'].values())
+        checkpoint=torch.load(MODELS/'hdfs_gru.pt',map_location='cpu',weights_only=True)
+        if (DATA/'prepared/hdfs.csv').exists():
+            blocks=pd.read_csv(DATA/'prepared/hdfs.csv',keep_default_na=False)
+            assert blocks.groupby('BlockId')['split'].nunique().max()==1
+            training=set(blocks.loc[blocks['split'].eq('train'),'events'])
+            test=blocks.loc[blocks['split'].eq('test')]
+            assert np.array_equal(test['seen_in_train'].to_numpy(dtype=bool),test['events'].isin(training).to_numpy())
+            assert set(checkpoint['vocabulary'])=={event for sequence in training for event in sequence.split()}
+            assert len(blocks)==150000
+            checks.append('HDFS 150,000-block sample, full-sequence seen flags and Train-only event vocabulary agree with source splits.')
         checks.append('HDFS saved inference replays all 20 handover rows; BlockId split overlap is zero.')
     model_bytes = sum(path.stat().st_size for path in MODELS.iterdir() if path.is_file())
     assert model_bytes < 50_000_000

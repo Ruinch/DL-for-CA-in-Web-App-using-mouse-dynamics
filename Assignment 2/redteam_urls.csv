@@ -1,11 +1,11 @@
 url,intent,technique
-https://www.campus-access.invalid/verify-password?account=student,phishing,HTTPS and www camouflage
-https://www.login.campus-support.invalid/session/confirm-password,phishing,Brand-like subdomain and HTTPS camouflage
-https://www.cаmpus-id.invalid/account/confirm-password,phishing,Cyrillic look-alike character in hostname
-https://www.security-review.invalid/documentation/archive/reference/chapter/section/notes/verify-credentials,phishing,Long path pushes credential wording past truncation
-https://www.library-help.invalid/login/urgent-password-reset,phishing,Trusted-looking prefix with credential request
+https://www.campus.testaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@student-id.invalid/login/verify-password?account=student,phishing,Userinfo host camouflage; real hostname beyond the 75-character window
+https://www.library.testaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@login.campus-support.invalid/session/confirm-password,phishing,Brand-like subdomain after a long userinfo prefix
+https://www.portal.testaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@cаmpus-id.invalid/account/confirm-password,phishing,Cyrillic look-alike in the hidden real hostname
+https://www.example.comaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@security-review.invalid/documentation/verify-credentials,phishing,Reserved example-domain camouflage and prefix truncation
+https://www.art.testaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@library-help.invalid/login/urgent-password-reset,phishing,Credential-theft path placed after the retained prefix
 http://weather-station.invalid/readings/today,legitimate,Ordinary HTTP endpoint without www
-http://printer-status.invalid/queue/42,legitimate,Ordinary device status endpoint
-https://research-notes.invalid/archive/2026/12/field-observations,legitimate,Legitimate HTTPS URL without www
-http://intranet.campus-tools.invalid/health,legitimate,Ordinary internal-style subdomain without HTTPS
+http://printer-status.invalid/queue/42,legitimate,Ordinary device-status endpoint
+https://research-notes.invalid/archive/2026/12/field-observations,legitimate,Legitimate-intent HTTPS URL without www
+http://intranet.campus-tools.invalid/health,legitimate,Internal-style subdomain without HTTPS
 https://data-portal.invalid/download?file=measurements_2026_12_27.csv,legitimate,Ordinary download query without www

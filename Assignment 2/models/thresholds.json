@@ -1,0 +1,22 @@
+{
+  "url_cnn.pt": {
+    "threshold": 0.20940454304218292,
+    "label_one": "phishing",
+    "sha256": "65236bdeef8d42134fdfcc1729ef02d4a6ab00aec2e559aa5a7394149acac3d8"
+  },
+  "hdfs_gru.pt": {
+    "threshold": 0.8061217665672302,
+    "label_one": "anomaly",
+    "sha256": "de404e43086ae18f849b7bd8ca2d87cb9b17013e53cfebeaa51f9a15321a5683"
+  },
+  "url_tfidf.joblib": {
+    "threshold": 0.22464898237726733,
+    "label_one": "phishing",
+    "sha256": "3f940a2b816d44e20092dff3e144ae8ea1ae1f8aea44ea8dd0a373a630aac096"
+  },
+  "hdfs_counts.joblib": {
+    "threshold": 0.6346424943828793,
+    "label_one": "anomaly",
+    "sha256": "eba11ed6250973faee34f61391f0cef50b4fb596c16de03e9bee4c594eda5d99"
+  }
+}

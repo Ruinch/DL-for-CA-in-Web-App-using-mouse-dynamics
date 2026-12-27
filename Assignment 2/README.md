@@ -22,7 +22,7 @@ All URL handling is offline. The code does not open or resolve dataset or red-te
 
 ## Environment
 
-The reference run uses Python 3.13 on Windows, CPU, four threads and seed 42. Exact package versions are in `requirements.txt`; actual runtime versions are recorded in `results/environment.json` after handover.
+The reference run uses Python 3.13 on Windows, CPU, four threads and seed 42. Exact package versions are in `requirements.txt`; actual runtime versions are recorded in `results/environment.json`.
 
 ```powershell
 cd "C:\Users\Chach\Documents\GitHub\DL-for-CA-in-Web-App-using-mouse-dynamics\Assignment 2"
@@ -30,15 +30,15 @@ py -3.13 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Run the following commands using this environment's Python. Jupyter notebooks can be opened in VS Code with the Python and Jupyter extensions. Select the same environment as the notebook kernel.
+The commands below call the environment's Python explicitly; activation is not required. Jupyter notebooks can be opened in VS Code with the Python and Jupyter extensions. Select the same environment as the notebook kernel.
 
 ## Show the saved models immediately
 
 No dataset download or retraining is needed for these commands once all four final model files are present:
 
 ```powershell
-python predict.py --input redteam_urls.csv --output results/redteam_cli_scored.csv
-python predict.py --input examples/hdfs_20.csv --output results/hdfs_20_scored.csv
+.venv\Scripts\python.exe predict.py --input redteam_urls.csv --output results/redteam_cli_scored.csv
+.venv\Scripts\python.exe predict.py --input examples/hdfs_20.csv --output results/hdfs_20_scored.csv
 ```
 
 Input must contain exactly one of `url` or `events`. Event sequences accept `E5 E22 E5`, `[E5,E22,E5]` or integer IDs such as `[5,22,5]`. Extra input columns and row order are preserved. The output appends `score` and `alert`. Index 0 is padding and 1 is unknown. An empty field or conflicting schema produces an error.
@@ -48,8 +48,8 @@ The default models are CNN for `url` and GRU for `events`. Use `--model tfidf` o
 ## Get the source data
 
 ```powershell
-python run.py download-urls
-python run.py download-hdfs
+.venv\Scripts\python.exe run.py download-urls
+.venv\Scripts\python.exe run.py download-hdfs
 ```
 
 Sources:
@@ -81,12 +81,12 @@ Open and execute the notebooks in this order:
 The equivalent experiment stages are:
 
 ```powershell
-python run.py urls
-python run.py cnn
-python run.py redteam
-python run.py hdfs
-python run.py handover
-python run.py check
+.venv\Scripts\python.exe run.py urls
+.venv\Scripts\python.exe run.py cnn
+.venv\Scripts\python.exe run.py redteam
+.venv\Scripts\python.exe run.py hdfs
+.venv\Scripts\python.exe run.py handover
+.venv\Scripts\python.exe run.py check
 ```
 
 Preparation, training and final evaluation reuse saved results if they exist. This keeps a repeated demonstration from silently training another model or selecting against Test. To perform a genuinely fresh reproduction, extract the submission into a new directory, remove the copied `models/` and `results/` there, download the data, and run the notebooks in order. Never compare multiple reruns and keep the best Test result.
@@ -101,4 +101,19 @@ The URL formatting diagnostic and fictional red team test whether excellent with
 
 The assignment also requires a contribution and commit-hash appendix. That section is left for the team's confirmed contribution record; no student actions or commits are invented.
 
-After completing all five notebooks and the final report, run `python package_submission.py`. The packager checks notebook execution and errors, required outputs, the 50 MB model limit and ZIP integrity. It writes `DLC_A2_Ersainov_Rashid.zip` with a SHA-256 file manifest. It excludes source datasets, local environments and hidden casepacks. The packager refuses to create a ZIP while required deliverables are missing.
+After completing all five notebooks and the final report, run `.venv\Scripts\python.exe package_submission.py`. The packager checks notebook execution and errors, required outputs, the 50 MB model limit and ZIP integrity. It writes `DLC_A2_Ersainov_Rashid.zip` with a SHA-256 file manifest. It excludes source datasets, local environments and hidden casepacks. The packager refuses to create a ZIP while required deliverables are missing.
+
+## Reference results
+
+| Model | Test PR-AUC | Test F1 | Test FPR |
+| --- | --- | --- | --- |
+| URL TF-IDF + LR | 0.999478 | 0.998041 | 0.000199 |
+| URL CNN | 0.999384 | 0.998311 | 0.000199 |
+| HDFS event counts + LR | 0.928891 | 0.979136 | 0.001190 |
+| HDFS GRU | 0.991156 | 0.977913 | 0.000549 |
+
+On the 858 unseen HDFS sequences, GRU PR-AUC is 0.967707 and the count baseline reaches 0.888110. This slice has 19.46% anomalies, compared with 2.93% in the full Test mixture. The retained-prefix shuffle lowers GRU PR-AUC to 0.040422. The red team includes five working evasions and five false alarms, with the original failed attempt and control scores retained for transparency. These controlled failures do not change the frozen benchmark results.
+
+The report contains five main pages and Appendix A. Its screenshots show executed notebook exports with the original code, counters and outputs. The report does not yet include the deferred contribution/commit and AI-disclosure appendix.
+
+Plots and screenshots are embedded in the notebooks and the PDF. Standalone JPG and PNG files are excluded from the source folder and submission ZIP. Notebook reruns store plot files in the operating system's temporary directory; cached runs can restore them from the recorded notebook outputs.

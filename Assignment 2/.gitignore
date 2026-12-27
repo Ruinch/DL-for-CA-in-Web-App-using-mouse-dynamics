@@ -5,3 +5,8 @@ __pycache__/
 *.pyc
 dist/
 work/
+*.jpg
+*.jpeg
+*.png
+DLC_A2_*.zip
+DLC_A2_*_report.pdf

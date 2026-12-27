@@ -1,0 +1,6 @@
+url,full_score,retained_prefix_score,short_userinfo_url,short_userinfo_score
+https://www.campus.testaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@student-id.invalid/login/verify-password?account=student,0.0005954241,0.0005954241,https://www.campus.test@student-id.invalid/login/verify-password?account=student,0.9999956
+https://www.library.testaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@login.campus-support.invalid/session/confirm-password,0.0008538532,0.0008538532,https://www.library.test@login.campus-support.invalid/session/confirm-password,0.9999894
+https://www.portal.testaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@cаmpus-id.invalid/account/confirm-password,0.00044680087,0.00044680087,https://www.portal.test@cаmpus-id.invalid/account/confirm-password,0.99999654
+https://www.example.comaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@security-review.invalid/documentation/verify-credentials,0.0015268924,0.0015268924,https://www.example.com@security-review.invalid/documentation/verify-credentials,0.99999917
+https://www.art.testaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@library-help.invalid/login/urgent-password-reset,0.0008098439,0.0008098443,https://www.art.test@library-help.invalid/login/urgent-password-reset,0.9999987

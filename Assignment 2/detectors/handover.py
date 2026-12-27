@@ -9,6 +9,7 @@ import joblib
 import numpy as np
 import pandas as pd
 import torch
+from sklearn.metrics import precision_recall_curve, auc
 
 from .common import ROOT, RESULTS, MODELS, configure, read_json, write_json, digest
 
@@ -22,10 +23,10 @@ def wilson_interval(successes, trials):
     return [float(max(0, middle-radius)), float(min(1, middle+radius))]
 
 
-def handover():
+def handover(run_cli=True):
     configure()
-    for input_path, output in [('redteam_urls.csv','redteam_cli_scored.csv'),
-                               ('examples/hdfs_20.csv','hdfs_20_scored.csv')]:
+    for input_path, output in ([('redteam_urls.csv','redteam_cli_scored.csv'),
+                               ('examples/hdfs_20.csv','hdfs_20_scored.csv')] if run_cli else []):
         command = [sys.executable, '-B', str(ROOT/'predict.py'), '--input', str(ROOT/input_path),
                    '--output', str(RESULTS/output)]
         completed = subprocess.run(command, check=True, capture_output=True, text=True)
@@ -43,14 +44,21 @@ def handover():
     log_all = logs.loc[logs['model'].eq('GRU') & logs['subset'].eq('all')].iloc[0]
     log_unseen = logs.loc[logs['model'].eq('GRU') & logs['subset'].eq('unseen')].iloc[0]
     rows = []
+    predictions=np.load(RESULTS/'url_test_predictions.npz')
+    labels=predictions['labels']
+    weights=np.where(labels==1,.01/np.sum(labels==1),.99/np.sum(labels==0))
+    precision,recall,_=precision_recall_curve(labels,predictions['cnn'],sample_weight=weights)
+    email_auc=float(auc(recall,precision))
     for case, result, prevalence, expected_auc, explanation in [
-        ('new domains, same Test mixture',url,float(url['prevalence']),.95,
-         'Planning estimate, not a new measurement. The formatting diagnostic and red team warn that raw Test PR-AUC is optimistic.'),
-        ('email scenario, 1% phishing',url,.01,None,
-         'Alert forecast assumes unchanged Test TPR/FPR at 1% phishing prevalence. PR-AUC is prevalence-sensitive and is not transferred numerically.'),
-        ('new HDFS sequences, same log prevalence',log_unseen,float(log_all['prevalence']),
-         round(float(log_unseen['pr_auc']),2) if pd.notna(log_unseen['pr_auc']) else None,
-         'Unseen-sequence Test slice is the closest available proxy. Assumes the event vocabulary and failure process remain comparable.')]:
+        ('new URL domains, benchmark mixture',url,float(url['prevalence']),round(float(url['pr_auc']),3),
+         'Conditional planning estimate anchored to domain-disjoint Test. Assumes the same class balance and class-conditional score distributions; red-team inputs violate these assumptions.'),
+        ('new URLs, 1% phishing',url,.01,round(email_auc,3),
+         'PR-AUC is computed by reweighting the saved Test predictions to 1% phishing. Assumes prior shift only; formatting or attacker changes can invalidate the estimate.'),
+        ('new log blocks, benchmark mixture',log_all,float(log_all['prevalence']),round(float(log_all['pr_auc']),3),
+         'Conditional forecast from the block-disjoint Test mixture. Many full sequences repeat across block IDs, so this is optimistic for novel behaviour.'),
+        ('new HDFS event sequences',log_unseen,float(log_unseen['prevalence']),
+         round(float(log_unseen['pr_auc']),3) if pd.notna(log_unseen['pr_auc']) else None,
+         'Unseen-sequence Test slice is the closest reference. Uses its observed anomaly prevalence, not the lower overall log prevalence; assumes comparable templates and failure process.')]:
         recall, fpr = float(result['recall']),float(result['fpr'])
         rows.append(dict(case=case, assumed_positive_share=prevalence,
                          measured_reference_pr_auc=float(result['pr_auc']), expected_pr_auc=expected_auc,
@@ -78,8 +86,9 @@ def handover():
         'competitive with the CNN and it is simpler to maintain. Do not automatically block messages '
         f'from the CNN score. At an assumed one-percent phishing rate, its measured false-positive rate '
         f'projects about {email_false_alarms:.1f} false alarms per 10,000 emails, provided operating conditions stay comparable. '
-        'That estimate is fragile: all five fictional legitimate URL strings triggered alerts, and removing '
-        'formatting cues reduced baseline quality. For HDFS, trial '+recommendation+' in shadow mode based on '
+        'This forecast assumes stable traffic. All five crafted phishing strings bypassed the CNN by hiding '
+        'the true hostname beyond its input window; five ordinary fictional strings also triggered alerts. '
+        'For HDFS, trial '+recommendation+' in shadow mode based on '
         'the unseen-sequence comparison. Keep the Validation thresholds fixed during the trial. Next, collect '
         'recent legitimate domains and genuinely new log sequences, measure the alert workload, and test '
         'format-robust URL features before considering automatic enforcement.'

@@ -1,0 +1,26 @@
+{
+  "full_blocks": 575061,
+  "full_anomalies": 16838,
+  "sampled_blocks": 150000,
+  "sampled_anomalies": 4392,
+  "length_median": 19.0,
+  "length_p95": 28.0,
+  "length_maximum": 298,
+  "train_length_limit": 28,
+  "distinct_event_ids": 29,
+  "domain": "HDFS block IDs",
+  "block_overlap": {
+    "train/validation": 0,
+    "train/test": 0,
+    "validation/test": 0
+  },
+  "test_seen": 21642,
+  "test_unseen": 858,
+  "distinct_train_sequences": 6421,
+  "repeated_sample_sequences": 142012,
+  "source_sha256": {
+    "anomaly_label.csv": "1c711ed6c8848fc3243fb4d092f172f31d128c8a6ec7f26ebba72ab931885ed8",
+    "Event_traces.csv": "68cd80eac007b28f5ca10d8acceb104d61067e74e1c4eef2c6c6015b2d769d3c",
+    "HDFS.log_templates.csv": "92e5200c9ddd9c38730d1a983c957e2a36b34cf8bd9434a6eba46932b1c3b1d4"
+  }
+}
