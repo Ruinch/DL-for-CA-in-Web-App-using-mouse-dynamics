@@ -1,0 +1,10 @@
+{
+  "selected_C": 10.0,
+  "threshold": 0.22464898237726733,
+  "validation_pr_auc": 0.9991508026925616,
+  "normalized_validation_pr_auc": 0.9459237112336526,
+  "normalized_validation_ap": 0.94592508150238,
+  "format_check_C": "Selected raw-baseline C reused; no second hyperparameter search",
+  "vocabulary_size": 200000,
+  "model_sha256": "3f940a2b816d44e20092dff3e144ae8ea1ae1f8aea44ea8dd0a373a630aac096"
+}

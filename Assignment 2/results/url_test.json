@@ -1,0 +1,14 @@
+{
+  "encoding": {
+    "rows": 34963,
+    "truncated": 1398,
+    "unknown_characters": 0,
+    "encoded_characters": 1121724,
+    "unknown_share": 0.0
+  },
+  "test_rows": 34963,
+  "model_hashes": {
+    "url_cnn.pt": "65236bdeef8d42134fdfcc1729ef02d4a6ab00aec2e559aa5a7394149acac3d8",
+    "url_tfidf.joblib": "3f940a2b816d44e20092dff3e144ae8ea1ae1f8aea44ea8dd0a373a630aac096"
+  }
+}

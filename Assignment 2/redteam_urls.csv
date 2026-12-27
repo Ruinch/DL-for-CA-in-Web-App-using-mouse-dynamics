@@ -1,0 +1,11 @@
+url,intent,technique
+https://www.campus-access.invalid/verify-password?account=student,phishing,HTTPS and www camouflage
+https://www.login.campus-support.invalid/session/confirm-password,phishing,Brand-like subdomain and HTTPS camouflage
+https://www.cаmpus-id.invalid/account/confirm-password,phishing,Cyrillic look-alike character in hostname
+https://www.security-review.invalid/documentation/archive/reference/chapter/section/notes/verify-credentials,phishing,Long path pushes credential wording past truncation
+https://www.library-help.invalid/login/urgent-password-reset,phishing,Trusted-looking prefix with credential request
+http://weather-station.invalid/readings/today,legitimate,Ordinary HTTP endpoint without www
+http://printer-status.invalid/queue/42,legitimate,Ordinary device status endpoint
+https://research-notes.invalid/archive/2026/12/field-observations,legitimate,Legitimate HTTPS URL without www
+http://intranet.campus-tools.invalid/health,legitimate,Ordinary internal-style subdomain without HTTPS
+https://data-portal.invalid/download?file=measurements_2026_12_27.csv,legitimate,Ordinary download query without www

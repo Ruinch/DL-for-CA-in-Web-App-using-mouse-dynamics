@@ -1,0 +1,43 @@
+{
+  "best_epoch": 5,
+  "epochs": 7,
+  "best_validation_pr_auc": 0.9991928693050361,
+  "positive_weight": 1.3294568186297975,
+  "train_seconds": 244.7715976999607,
+  "parameters": 23073,
+  "maximum_length": 75,
+  "vocabulary_size": 73,
+  "threshold": 0.20940454304218292,
+  "validation_metrics": {
+    "rows": 35380,
+    "positives": 15094,
+    "prevalence": 0.42662521198417186,
+    "pr_auc": 0.9991928693050361,
+    "average_precision": 0.9991928864852871,
+    "pr_auc_trapezoid": 0.9991928693050361,
+    "f1": 0.9977098476550832,
+    "precision": 0.9996674426338543,
+    "recall": 0.9957599045978535,
+    "fpr": 0.00024647540175490486,
+    "tn": 20281,
+    "fp": 5,
+    "fn": 64,
+    "tp": 15030,
+    "threshold": 0.20940454304218292
+  },
+  "train_encoding": {
+    "rows": 165452,
+    "truncated": 8102,
+    "unknown_characters": 0,
+    "encoded_characters": 5407178,
+    "unknown_share": 0.0
+  },
+  "validation_encoding": {
+    "rows": 35380,
+    "truncated": 1718,
+    "unknown_characters": 0,
+    "encoded_characters": 1148391,
+    "unknown_share": 0.0
+  },
+  "model_sha256": "65236bdeef8d42134fdfcc1729ef02d4a6ab00aec2e559aa5a7394149acac3d8"
+}
