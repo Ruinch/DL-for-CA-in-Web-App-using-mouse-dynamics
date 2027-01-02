@@ -1,0 +1,6 @@
+# Additional research and local application dependencies. Historical lock stays intact.
+-r requirements.txt
+torch>=2.9,<3
+fastapi>=0.162,<1
+uvicorn>=0.54,<1
+httpx>=0.28,<1
